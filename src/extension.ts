@@ -36,13 +36,30 @@ export function activate(context: vscode.ExtensionContext) {
             }
         });
         try {
+            let formatEdits: vscode.TextEdit[] | undefined;
             if (hasActiveSelection) {
-                await vscode.commands.executeCommand('editor.action.formatSelection');
+                formatEdits = await vscode.commands.executeCommand<vscode.TextEdit[]>(
+                    'vscode.executeFormatRangeProvider',
+                    document.uri,
+                    editor.selection,
+                    { tabSize: editor.options.tabSize, insertSpaces: editor.options.insertSpaces }
+                );
             } else {
-                await vscode.commands.executeCommand('editor.action.formatDocument');
+                formatEdits = await vscode.commands.executeCommand<vscode.TextEdit[]>(
+                    'vscode.executeFormatDocumentProvider',
+                    document.uri,
+                    { tabSize: editor.options.tabSize, insertSpaces: editor.options.insertSpaces }
+                );
+            }
+            if (formatEdits && formatEdits.length > 0) {
+                await editor.edit(editBuilder => {
+                    formatEdits!.forEach(edit => {
+                        editBuilder.replace(edit.range, edit.newText);
+                    });
+                }, { undoStopBefore: false, undoStopAfter: false });
             }
         } catch (error) {
-            console.warn('Formatting failed (possibly no formatter installed):', error);
+            console.log('Formatter not available or failed:', error);
         }
         const message = hasActiveSelection ? 'Sanitized & Formatted Selection ✨' : 'Sanitized & Formatted File ✨';
         vscode.window.setStatusBarMessage(message, 2000);
