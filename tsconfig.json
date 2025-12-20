@@ -8,10 +8,14 @@
 		],
 		"sourceMap": true,
 		"rootDir": "src",
-		"strict": true   /* Strict typing is our friend */
+		"strict": true,
+		"skipLibCheck": true
 	},
 	"exclude": [
 		"node_modules",
 		".vscode-test"
+	],
+	"include": [
+		"src/**/*"
 	]
 }

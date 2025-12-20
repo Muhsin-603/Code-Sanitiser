@@ -10,12 +10,19 @@ export function run(): Promise<void> {
 	});
 
 	const testsRoot = path.resolve(__dirname, '..');
+    console.log(`🟡 [Suite] Searching for tests in: ${testsRoot}`);
 
 	return new Promise((resolve, reject) => {
-		glob('**/**.test.js', { cwd: testsRoot }, (err, files) => {
+        // CHANGED: Fixed glob pattern to standard '**/*.test.js'
+		glob('**/*.test.js', { cwd: testsRoot }, (err, files) => {
 			if (err) {
 				return reject(err);
 			}
+
+            console.log(`🟡 [Suite] Found ${files.length} test files.`);
+            if (files.length > 0) {
+                console.log(`🟡 [Suite] Files: ${JSON.stringify(files)}`);
+            }
 
 			// Add files to the test suite
 			files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
