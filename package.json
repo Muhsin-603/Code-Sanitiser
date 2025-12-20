@@ -3,6 +3,7 @@
   "displayName": "Code Sanitiser",
   "description": "Strip comments and format code in one click.",
   "version": "1.0.0",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },
