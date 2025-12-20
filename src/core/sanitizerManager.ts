@@ -22,6 +22,10 @@ export class SanitizerManager {
         }
     }
 
+    public getSanitizer(languageId: string): Sanitizer | undefined {
+        return this.sanitizers.get(languageId);
+    }
+
     public getSanitizedText(document: vscode.TextDocument): string | null {
         const languageId = document.languageId;
         const sanitizer = this.sanitizers.get(languageId);
